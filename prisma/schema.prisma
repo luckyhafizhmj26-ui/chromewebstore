@@ -1,0 +1,170 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String        @id @default(cuid())
+  name                String
+  email               String        @unique
+  passwordHash        String
+  role                String        @default("USER") // USER | DEVELOPER | ADMIN
+  avatarColor         String        @default("#1a73e8")
+  publisherName       String?
+  websiteUrl          String?
+  isVerifiedPublisher Boolean       @default(false)
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+  items               Item[]
+  reviews             Review[]
+  installs            UserInstall[]
+}
+
+model Category {
+  id          String  @id @default(cuid())
+  name        String
+  slug        String  @unique
+  type        String  // EXTENSION | THEME
+  groupName   String? // e.g. Productivity | Lifestyle
+  description String?
+  iconName    String  @default("Blocks")
+  sortOrder   Int     @default(0)
+  items       Item[]
+
+  @@index([type, sortOrder])
+}
+
+model Item {
+  id              String               @id @default(cuid())
+  developerId     String
+  categoryId      String
+  type            String               // EXTENSION | THEME
+  name            String
+  slug            String               @unique
+  tagline         String
+  description     String
+  iconBg          String               @default("linear-gradient(135deg, #1a73e8 0%, #4285f4 100%)")
+  iconName        String               @default("Puzzle")
+  iconUrl         String?
+  bannerGradient  String               @default("linear-gradient(135deg, #e8f0fe 0%, #d2e3fc 100%)")
+  accentColor     String               @default("#1a73e8")
+  isFeatured      Boolean              @default(false)
+  isEditorsPick   Boolean              @default(false)
+  version         String               @default("1.0.0")
+  sizeLabel       String               @default("1.2 MiB")
+  languages       String               @default("English, Bahasa Indonesia")
+  installCount    Int                  @default(0)
+  avgRating       Float                @default(0)
+  ratingCount     Int                  @default(0)
+  status          String               @default("PUBLISHED") // PUBLISHED | DRAFT
+  websiteUrl      String?
+  supportEmail    String?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  developer       User                 @relation(fields: [developerId], references: [id], onDelete: Cascade)
+  category        Category             @relation(fields: [categoryId], references: [id])
+  screenshots     ItemScreenshot[]
+  versions        ItemVersion[]
+  privacyPractice ItemPrivacyPractice?
+  reviews         Review[]
+  collectionItems CollectionItem[]
+  installs        UserInstall[]
+
+  @@index([type, status])
+  @@index([categoryId])
+  @@index([developerId])
+}
+
+model ItemScreenshot {
+  id        String @id @default(cuid())
+  itemId    String
+  title     String
+  caption   String
+  imageUrl  String
+  sortOrder Int    @default(0)
+  item      Item   @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@index([itemId, sortOrder])
+}
+
+model ItemVersion {
+  id           String   @id @default(cuid())
+  itemId       String
+  version      String
+  changelog    String
+  manifestJson String
+  packageUrl   String?
+  createdAt    DateTime @default(now())
+  item         Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@index([itemId, createdAt])
+}
+
+model ItemPrivacyPractice {
+  id                    String  @id @default(cuid())
+  itemId                String  @unique
+  permissionsJson       String  @default("[]")
+  dataCollectedJson     String  @default("[]")
+  sellsData             Boolean @default(false)
+  usesDataBeyondPurpose Boolean @default(false)
+  privacyPolicyUrl      String?
+  declarationNote       String  @default("The developer has disclosed that it will not collect or use your data outside the declared extension purpose.")
+  item                  Item    @relation(fields: [itemId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  id                 String    @id @default(cuid())
+  itemId             String
+  userId             String
+  rating             Int
+  comment            String
+  developerReply     String?
+  developerRepliedAt DateTime?
+  helpfulCount       Int       @default(0)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  item               Item      @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([itemId, userId])
+  @@index([itemId, createdAt])
+}
+
+model Collection {
+  id             String           @id @default(cuid())
+  title          String
+  slug           String           @unique
+  subtitle       String
+  badgeLabel     String?
+  bannerGradient String           @default("linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%)")
+  type           String           @default("MIXED") // EXTENSION | THEME | MIXED
+  sortOrder      Int              @default(0)
+  items          CollectionItem[]
+}
+
+model CollectionItem {
+  id           String     @id @default(cuid())
+  collectionId String
+  itemId       String
+  sortOrder    Int        @default(0)
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  item         Item       @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([collectionId, itemId])
+}
+
+model UserInstall {
+  id          String   @id @default(cuid())
+  userId      String
+  itemId      String
+  isEnabled   Boolean  @default(true)
+  installedAt DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  item        Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, itemId])
+}

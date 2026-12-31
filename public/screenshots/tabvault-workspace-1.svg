@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="100%" stop-color="#fef3c7" />
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg)" />
+  <!-- Browser Window -->
+  <rect x="76" y="56" width="1128" height="688" rx="22" fill="#ffffff" stroke="#d2dae6" stroke-width="2" />
+  <path d="M98 56 h1084 a22 22 0 0 1 22 22 v42 h-1128 v-42 a22 22 0 0 1 22 -22 z" fill="#f1f3f4" />
+  <circle cx="116" cy="88" r="7" fill="#ea4335" />
+  <circle cx="140" cy="88" r="7" fill="#fbbc04" />
+  <circle cx="164" cy="88" r="7" fill="#34a853" />
+  <rect x="210" y="72" width="640" height="32" rx="16" fill="#ffffff" stroke="#dadce0" />
+  <text x="234" y="93" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#5f6368">https://workspace.example.com/project/overview</text>
+  <!-- Extension Toolbar Icon Highlight -->
+  <circle cx="1116" cy="88" r="16" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="2" />
+  <circle cx="1116" cy="88" r="7" fill="#d97706" />
+  <!-- Left Workspace Canvas -->
+  <rect x="116" y="156" width="620" height="540" rx="16" fill="#f8fafc" stroke="#e2e8f0" />
+  <rect x="148" y="192" width="146" height="30" rx="15" fill="#d97706" fill-opacity="0.14" />
+  <text x="221" y="212" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#d97706">FEATURED EXTENSION</text>
+  <text x="148" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#1e293b">TabVault Workspace</text>
+  <text x="148" y="304" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#475569">Save tab groups into clean project workspaces and suspend idle tabs automatically.</text>
+  <!-- Feature Cards -->
+  <rect x="148" y="346" width="556" height="82" rx="14" fill="#ffffff" stroke="#e2e8f0" />
+  <circle cx="184" cy="387" r="18" fill="#d97706" fill-opacity="0.16" />
+  <circle cx="184" cy="387" r="7" fill="#d97706" />
+  <text x="218" y="383" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#0f172a">One-Click Tab Group Snapshots</text>
+  <text x="218" y="407" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#64748b">Active on current page with instant keyboard shortcut support</text>
+
+  <rect x="148" y="446" width="556" height="82" rx="14" fill="#ffffff" stroke="#e2e8f0" />
+  <circle cx="184" cy="487" r="18" fill="#34a853" fill-opacity="0.16" />
+  <circle cx="184" cy="487" r="7" fill="#34a853" />
+  <text x="218" y="483" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Smart Memory Saver for Idle Tabs</text>
+  <text x="218" y="507" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#64748b">Zero third-party trackers, encrypted local sync storage</text>
+
+  <rect x="148" y="546" width="556" height="82" rx="14" fill="#ffffff" stroke="#e2e8f0" />
+  <circle cx="184" cy="587" r="18" fill="#fbbc04" fill-opacity="0.2" />
+  <circle cx="184" cy="587" r="7" fill="#ea8600" />
+  <text x="218" y="583" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Fuzzy Search Across All Saved Spaces</text>
+  <text x="218" y="607" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#64748b">Lightweight service worker keeps Chrome memory usage minimal</text>
+
+  <!-- Extension Floating Popup UI -->
+  <rect x="768" y="136" width="396" height="560" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+  <rect x="768" y="136" width="396" height="84" rx="20" fill="#d97706" />
+  <rect x="768" y="186" width="396" height="34" fill="#d97706" />
+  <text x="796" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">TabVault Workspace</text>
+  <text x="796" y="202" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#e0f2fe">Extension Control Panel • Slide 1/3</text>
+
+  <!-- Interactive Metrics Inside Extension Popup -->
+  <rect x="794" y="246" width="164" height="88" rx="14" fill="#f8fafc" stroke="#e2e8f0" />
+  <text x="812" y="276" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">Status</text>
+  <text x="812" y="312" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#16a34a">Active</text>
+
+  <rect x="974" y="246" width="164" height="88" rx="14" fill="#f8fafc" stroke="#e2e8f0" />
+  <text x="992" y="276" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">Latency</text>
+  <text x="992" y="312" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">12 ms</text>
+
+  <rect x="794" y="356" width="344" height="220" rx="14" fill="#f1f5f9" />
+  <rect x="816" y="380" width="300" height="28" rx="8" fill="#ffffff" />
+  <rect x="816" y="424" width="240" height="22" rx="6" fill="#cbd5e1" />
+  <rect x="816" y="460" width="276" height="22" rx="6" fill="#cbd5e1" />
+  <rect x="816" y="496" width="210" height="22" rx="6" fill="#cbd5e1" />
+  <rect x="816" y="534" width="136" height="28" rx="14" fill="#d97706" />
+
+  <rect x="794" y="600" width="344" height="52" rx="26" fill="#d97706" />
+  <text x="966" y="632" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#ffffff">Apply in Active Tab</text>
+</svg>

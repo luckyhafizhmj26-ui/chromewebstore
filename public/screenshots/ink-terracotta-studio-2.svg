@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c2d12" />
+      <stop offset="100%" stop-color="#fb923c" />
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ea580c" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="#e8eef7" />
+  <rect x="64" y="48" width="1152" height="704" rx="24" fill="url(#bg)" stroke="#c7d0dc" stroke-width="2" />
+  <!-- Chrome Frame -->
+  <path d="M88 48 h1104 a24 24 0 0 1 24 24 v40 h-1152 v-40 a24 24 0 0 1 24 -24 z" fill="#ea580c" />
+  <circle cx="104" cy="80" r="8" fill="#ea4335" />
+  <circle cx="130" cy="80" r="8" fill="#fbbc04" />
+  <circle cx="156" cy="80" r="8" fill="#34a853" />
+  <!-- Active Tab -->
+  <path d="M200 112 v-34 a14 14 0 0 1 14 -14 h210 a14 14 0 0 1 14 14 v34 z" fill="#ffffff" />
+  <text x="228" y="94" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#202124">New Tab — Ink &amp; Terracotta Studio</text>
+  <!-- Toolbar -->
+  <rect x="64" y="112" width="1152" height="54" fill="#ffffff" />
+  <rect x="200" y="123" width="840" height="32" rx="16" fill="#f1f3f4" />
+  <text x="226" y="144" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#5f6368">Search Google or type a URL</text>
+  <!-- New Tab Artwork -->
+  <circle cx="1020" cy="340" r="220" fill="url(#glow)" />
+  <circle cx="290" cy="600" r="180" fill="url(#glow)" />
+  <!-- Google-style Center Search on New Tab -->
+  <text x="640" y="340" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="56" font-weight="700" fill="#ffffff" letter-spacing="-1">Ink &amp; Terracotta Studio</text>
+  <rect x="370" y="382" width="540" height="56" rx="28" fill="#ffffff" />
+  <text x="414" y="416" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#5f6368">Search the web with Ink &amp; Terracotta Studio Theme...</text>
+  <!-- Shortcut Pills -->
+  <g transform="translate(385, 480)">
+    <rect x="0" y="0" width="112" height="96" rx="16" fill="rgba(255,255,255,0.88)" />
+    <circle cx="56" cy="36" r="18" fill="#ea580c" />
+    <text x="56" y="76" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#ffffff">Web Store</text>
+    <rect x="132" y="0" width="112" height="96" rx="16" fill="rgba(255,255,255,0.88)" />
+    <circle cx="188" cy="36" r="18" fill="#34a853" />
+    <text x="188" y="76" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#ffffff">Workspace</text>
+    <rect x="264" y="0" width="112" height="96" rx="16" fill="rgba(255,255,255,0.88)" />
+    <circle cx="320" cy="36" r="18" fill="#fbbc04" />
+    <text x="320" y="76" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#ffffff">GitHub</text>
+    <rect x="396" y="0" width="112" height="96" rx="16" fill="rgba(255,255,255,0.88)" />
+    <circle cx="452" cy="36" r="18" fill="#ea4335" />
+    <text x="452" y="76" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#ffffff">Docs</text>
+  </g>
+  <!-- Bottom Caption Pill -->
+  <rect x="104" y="656" width="440" height="58" rx="16" fill="rgba(15,23,42,0.72)" />
+  <text x="128" y="683" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ea580c">TOOLBAR &amp; OMNIBOX</text>
+  <text x="128" y="703" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#f8fafc">Original Studio Illustration</text>
+</svg>
